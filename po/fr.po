@@ -1,0 +1,311 @@
+# French translations for power-gpu@local.
+msgid ""
+msgstr ""
+"Project-Id-Version: power-gpu@local\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Apply the saved GPU mode automatically when the daemon starts."
+msgstr "Applique le mode GPU enregistré automatiquement au démarrage du démon."
+
+msgid "Auto-apply GPU state"
+msgstr "Appliquer l'état GPU automatiquement"
+
+msgid "Auto-switch GPU mode"
+msgstr "Changer de mode GPU automatiquement"
+
+msgid "Baby Totoro"
+msgstr "Baby Totoro"
+
+msgid "Balanced"
+msgstr "Équilibré"
+
+msgid "Battery"
+msgstr "Batterie"
+
+msgid "Bunny (clipart)"
+msgstr "Lapin (clipart)"
+
+msgid "Cardwire"
+msgstr "Cardwire"
+
+msgid "Chip"
+msgstr "Puce"
+
+msgid "Color the icon according to the profile"
+msgstr "Colorer l'icône selon le profil"
+
+msgid "Configuration unavailable"
+msgstr "Configuration indisponible"
+
+msgid "Connecting to cardwire"
+msgstr "Connexion à cardwire"
+
+msgid "Could not read daemon configuration."
+msgstr "Impossible de lire la configuration du démon."
+
+msgid "Daemon"
+msgstr "Démon"
+
+msgid "Daemon not running"
+msgstr "Démon arrêté"
+
+msgid "Direct colored icon in the bar (in addition to the menu icon and the Quick Settings button)."
+msgstr "Icône colorée directe dans la barre (en plus de l'icône à menu et du bouton Quick Settings)."
+
+msgid "Disabled: the power profile icon is hidden in the panel (the Power Mode tile and the GPU menu remain available)."
+msgstr "Désactivé : l'icône power profile est masquée dans la barre (la tuile Power Mode et le menu GPU restent disponibles)."
+
+msgid "Display"
+msgstr "Affichage"
+
+msgid "Enable extra blocking paths for Nvidia GPUs. May affect stability."
+msgstr "Active des chemins de blocage supplémentaires pour les GPU Nvidia. Peut affecter la stabilité."
+
+msgid "Enabled = Allowed (dGPU allowed), disabled = Blocked (iGPU only)."
+msgstr "Activé = Allowed (dGPU autorisée), désactivé = Blocked (iGPU seule)."
+
+msgid "Experimental Nvidia block"
+msgstr "Blocage Nvidia expérimental"
+
+msgid "Extension Settings…"
+msgstr "Paramètres de l'extension…"
+
+msgid "External display auto-switch"
+msgstr "Bascule auto. sur écran externe"
+
+msgid "Failed to connect to cardwire daemon: %s"
+msgstr "Impossible de se connecter au démon cardwire : %s"
+
+msgid "Failed to read policies: %s"
+msgstr "Échec de la lecture des politiques : %s"
+
+msgid "Failed to set mode: %s"
+msgstr "Échec du changement de mode : %s"
+
+msgid "Filter by name or process id"
+msgstr "Filtrer par nom ou identifiant de processus"
+
+msgid "Fixed color (dGPU blocked)."
+msgstr "Couleur fixe (dGPU bloquée)."
+
+msgid "Fixed color (not available on this laptop)."
+msgstr "Couleur fixe (non disponible sur ce portable)."
+
+msgid "GPU"
+msgstr "GPU"
+
+
+
+
+msgid "GPU Mode"
+msgstr "Mode GPU"
+
+msgid "GPU Mode button (Integrated/Hybrid/Smart) in the GNOME system menu."
+msgstr "Bouton Mode GPU (Intégré/Hybride/Intelligent) dans le menu système de GNOME."
+
+msgid "GPU Mode tile (Quick Settings)"
+msgstr "Tuile Mode GPU (Quick Settings)"
+
+msgid "GPU icon"
+msgstr "Icône GPU"
+
+msgid "GPU icon size"
+msgstr "Taille de l'icône GPU"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Green for Power Saver, red for Performance, theme color for Balanced."
+msgstr "Vert en Économiseur d'énergie, rouge en Performances, couleur du thème en Équilibré."
+
+msgid "Height in pixels (0 = default theme size, untouched)"
+msgstr "Hauteur en pixels (0 = taille par défaut du thème, non modifiée)"
+
+msgid "Height in pixels of the GPU icon (16 = default bar size)"
+msgstr "Hauteur en pixels de l'icône GPU (16 = taille par défaut de la barre)"
+
+msgid "Hybrid"
+msgstr "Hybride"
+
+msgid "Hybrid mode — NVIDIA in use"
+msgstr "Mode Hybride — NVIDIA utilisée"
+
+msgid "Hybrid mode — iGPU in use"
+msgstr "Mode Hybride — iGPU utilisée"
+
+msgid "Icon"
+msgstr "Icône"
+
+msgid "Icon and colors of the GPU indicator in the top bar."
+msgstr "Icône et couleurs de l'indicateur GPU dans la barre du haut."
+
+msgid "Icon in the panel (menu)"
+msgstr "Icône dans la barre (menu)"
+
+msgid "Icon in the top bar"
+msgstr "Icône dans la barre du haut"
+
+msgid "Icon size"
+msgstr "Taille de l'icône"
+
+msgid "Integrated"
+msgstr "Intégré"
+
+msgid "Integrated mode"
+msgstr "Mode Intégré"
+
+msgid "Keep the dedicated GPU available when an external display requires it."
+msgstr "Garde la carte graphique dédiée disponible lorsqu'un écran externe en a besoin."
+
+msgid "Loading applications…"
+msgstr "Chargement des applications…"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "Manual mode"
+msgstr "Mode Manuel"
+
+msgid "Mode on AC power"
+msgstr "Mode sur secteur"
+
+msgid "Mode to switch to when AC power returns, if auto-switch is enabled."
+msgstr "Mode à appliquer au retour du secteur, si le changement automatique est activé."
+
+msgid "Name or id…"
+msgstr "Nom ou id…"
+
+msgid "Native Power Mode button (power profiles) in the GNOME system menu."
+msgstr "Bouton natif Power Mode (profils d'alimentation) dans le menu système de GNOME."
+
+msgid "No application in the database. Launch an application so it gets discovered."
+msgstr "Aucune application en base. Lancez une application pour qu'elle soit découverte."
+
+msgid "Per-application policies"
+msgstr "Politiques par application"
+
+msgid "Per-application policies of Smart mode (dGPU allowed or blocked)."
+msgstr "Politiques par application du mode Intelligent (dGPU autorisée ou bloquée)."
+
+msgid "Performance"
+msgstr "Performances"
+
+msgid "Power Mode tile (Quick Settings)"
+msgstr "Tuile Power Mode (Quick Settings)"
+
+msgid "Power Profile"
+msgstr "Profil d'alimentation"
+
+msgid "Power Saver"
+msgstr "Économiseur d'énergie"
+
+msgid "Power profile icon size"
+msgstr "Taille de l'icône power profile"
+
+msgid "Power profile indicator in the top bar."
+msgstr "Indicateur du profil d'alimentation (power profile) dans la barre du haut."
+
+msgid "ROG (full logo)"
+msgstr "ROG (logo complet)"
+
+msgid "ROG Control Center (eye)"
+msgstr "ROG Control Center (œil)"
+
+msgid "Reading current configuration from the daemon…"
+msgstr "Lecture de la configuration actuelle depuis le démon…"
+
+msgid "Refresh list"
+msgstr "Rafraîchir la liste"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Separate setting for the power profile icon (independent from the GPU icon)."
+msgstr "Réglage séparé de l'icône power profile (indépendant de l'icône GPU)."
+
+msgid "Show icon in the panel"
+msgstr "Afficher l'icône dans la barre"
+
+msgid "Shows the GPU icon in the top bar with its menu (GPU modes, power profiles, settings)."
+msgstr "Affiche l'icône GPU dans la barre du haut avec son menu (modes GPU, profils d'alimentation, réglages)."
+
+msgid "Smart"
+msgstr "Intelligent"
+
+msgid "Smart Policies (GPU)"
+msgstr "Smart Policies (GPU)"
+
+msgid "Smart Policies…"
+msgstr "Smart Policies…"
+
+msgid "Smart mode is not active: these policies are only enforced in Smart mode."
+msgstr "Le mode Intelligent n'est pas actif : ces politiques ne sont appliquées qu'en mode Intelligent."
+
+msgid "Smart mode — NVIDIA in use"
+msgstr "Mode Intelligent — NVIDIA utilisée"
+
+msgid "Smart mode — iGPU in use"
+msgstr "Mode Intelligent — iGPU utilisée"
+
+msgid "Switch to Integrated on battery, and to the mode below on AC power."
+msgstr "Passer en Intégré sur batterie, et au mode ci-dessous sur secteur."
+
+
+msgid "Unable to contact cardwired: %s"
+msgstr "Impossible de contacter cardwired : %s"
+
+msgid "Where to show the GPU indicator."
+msgstr "Où afficher l'indicateur GPU."
+
+msgid "cardwired is not running."
+msgstr "cardwired n'est pas en cours d'exécution."
+
+msgid "dGPU active (D0)."
+msgstr "dGPU allumée (D0)."
+
+msgid "dGPU idle (D3Cold)."
+msgstr "dGPU au repos (D3Cold)."
+
+
+msgid "GNOME native (before battery)"
+msgstr "Natif GNOME (avant la batterie)"
+
+msgid "Far right (after battery)"
+msgstr "Tout à droite (après la batterie)"
+
+msgid "Position in the panel"
+msgstr "Position dans la barre"
+
+msgid "Where the power profile icon is placed in the top bar."
+msgstr "Emplacement de l'icône power profile dans la barre du haut."
+
+msgid "Native GNOME behavior"
+msgstr "Comportement natif GNOME"
+
+msgid "Let GNOME manage the icon: hidden in Balanced mode, default color and size."
+msgstr "Laisse GNOME gérer l'icône : masquée en mode Équilibré, couleur et taille par défaut."
+
+msgid "GPU (cartoon, smiling)"
+msgstr "GPU (dessin animé, souriante)"
+
+msgid "GPU (cartoon, sleeping)"
+msgstr "GPU (dessin animé, endormie)"
+
+msgid "GPU (anime)"
+msgstr "GPU (anime)"
+
+msgid "GPU (robot)"
+msgstr "GPU (robot)"
+
+msgid "GPU (hex badge)"
+msgstr "GPU (badge hex)"
+
+msgid "GPU (star)"
+msgstr "GPU (étoiles)"
+
+msgid "GPU (text)"
+msgstr "GPU (texte)"

@@ -1,0 +1,194 @@
+/* tray.js — Native GNOME Shell panel button + menu for the GPU indicator
+ *
+ * The tray is a regular PanelMenu.Button added to the top bar, with a native
+ * PopupMenu built from PopupImageMenuItem entries (same widgets as the
+ * Quick Settings tiles):
+ * - icons are placed BEFORE labels (icon child added first, label next);
+ * - the selected GPU mode and power profile use PopupMenu.Ornament.CHECK
+ *   (check mark) and the other entries use NONE;
+ * - the panel icon is our own St.Icon, so its size follows our "icon-size"
+ *   GSettings key and never touches org.gnome.shell.extensions.appindicator
+ *   icon-size (other tray icons are left untouched);
+ * - no StatusNotifierItem/DBusMenu is exported, no third-party extension is
+ *   modified.
+ */
+
+import Gio from 'gi://Gio';
+import St from 'gi://St';
+
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+
+const ROLE = 'power-gpu-tray';
+
+export class GpuTray {
+    /* options: {
+     *   title: string,            // accessible name of the panel button
+     *   iconPath: string,         // path to the symbolic SVG
+     *   color: string,            // initial icon color (default #ffffff)
+     *   iconSize: number,         // initial icon size (default 20)
+     *   onMode: (modeId) => void,
+     *   onProfile: (profileId) => void,
+     *   onSettings: () => void,
+     *   getModes: () => [{id, label, iconFile?, iconName?}],
+     *   getProfiles: () => [{id, label, iconFile?, iconName?}],
+     * }
+     */
+    constructor(options) {
+        this._options = options;
+        this._iconPath = options.iconPath ?? null;
+        this._color = options.color ?? '#ffffff';
+        this._iconSize = options.iconSize ?? 20;
+        this._mode = null;
+        this._profile = null;
+        this._button = null;
+        this._box = null;
+        this._icon = null;
+        this._menu = null;
+        this._modeItems = new Map();
+        this._profileItems = new Map();
+    }
+
+    enable() {
+        if (this._button)
+            return;
+
+        this._button = new PanelMenu.Button(0.5, this._options.title ?? 'GPU Mode', false);
+
+        this._box = new St.BoxLayout({ style_class: 'panel-status-indicators-box' });
+        this._button.add_child(this._box);
+        this._icon = new St.Icon({ style_class: 'system-status-icon' });
+        this._box.add_child(this._icon);
+
+        this._menu = this._button.menu;
+        this._buildMenu();
+        this._applyIcon();
+        this._applyOrnaments();
+
+        Main.panel.addToStatusArea(ROLE, this._button, 1, 'center');
+    }
+
+    _buildMenu() {
+        const menu = this._menu;
+        menu.removeAll();
+        this._modeItems.clear();
+        this._profileItems.clear();
+
+        for (const m of this._options.getModes?.() ?? []) {
+            const icon = m.iconFile
+                ? Gio.FileIcon.new(Gio.File.new_for_path(m.iconFile))
+                : m.iconName ?? 'image-missing-symbolic';
+            const item = new PopupMenu.PopupImageMenuItem(m.label, icon);
+            item.connect('activate', () => {
+                this._menu?.close();
+                this._options.onMode?.(m.id);
+            });
+            menu.addMenuItem(item);
+            this._modeItems.set(m.id, item);
+        }
+
+        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+
+        for (const p of this._options.getProfiles?.() ?? []) {
+            const icon = p.iconFile
+                ? Gio.FileIcon.new(Gio.File.new_for_path(p.iconFile))
+                : p.iconName ?? 'image-missing-symbolic';
+            const item = new PopupMenu.PopupImageMenuItem(p.label, icon);
+            item.connect('activate', () => {
+                this._menu?.close();
+                this._options.onProfile?.(p.id);
+            });
+            menu.addMenuItem(item);
+            this._profileItems.set(p.id, item);
+        }
+
+        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+
+        const settingsItem = new PopupMenu.PopupImageMenuItem(
+            this._options.settingsLabel ?? 'Extension Settings…', 'emblem-system-symbolic');
+        settingsItem.connect('activate', () => {
+            this._menu?.close();
+            this._options.onSettings?.();
+        });
+        menu.addMenuItem(settingsItem);
+    }
+
+    _applyIcon() {
+        if (!this._icon)
+            return;
+        if (this._iconPath) {
+            const gicon = Gio.FileIcon.new(Gio.File.new_for_path(this._iconPath));
+            this._icon.gicon = gicon;
+        }
+        this._icon.icon_size = this._iconSize > 0 ? this._iconSize : -1;
+        this._icon.style = this._color ? `color: ${this._color};` : '';
+    }
+
+    _applyOrnaments() {
+        for (const [id, item] of this._modeItems) {
+            item.setOrnament(id === this._mode
+                ? PopupMenu.Ornament.CHECK
+                : PopupMenu.Ornament.NONE);
+        }
+        for (const [id, item] of this._profileItems) {
+            item.setOrnament(id === this._profile
+                ? PopupMenu.Ornament.CHECK
+                : PopupMenu.Ornament.NONE);
+        }
+    }
+
+    /* Update state: modeId ('integrated'|'hybrid'|'smart'|'manual'|null),
+     * profile ('power-saver'|'balanced'|'performance'|null),
+     * dgpuActive (bool, unused here), color (string), iconPath (optional),
+     * iconSize (number). All fields are optional. */
+    update({ mode, profile, dgpuActive, color, iconPath, iconSize }) {
+        let iconChanged = false;
+        let menuChanged = false;
+
+        if (mode !== undefined && mode !== this._mode) {
+            this._mode = mode;
+            menuChanged = true;
+        }
+        if (profile !== undefined && profile !== this._profile) {
+            this._profile = profile;
+            menuChanged = true;
+        }
+        if (dgpuActive !== undefined)
+            this._dgpuActive = dgpuActive;
+        if (color !== undefined && color !== this._color) {
+            this._color = color;
+            iconChanged = true;
+        }
+        if (iconPath !== undefined && iconPath !== this._iconPath) {
+            this._iconPath = iconPath;
+            iconChanged = true;
+        }
+        if (iconSize !== undefined && iconSize !== this._iconSize) {
+            this._iconSize = iconSize;
+            iconChanged = true;
+        }
+
+        if (iconChanged)
+            this._applyIcon();
+        if (menuChanged)
+            this._applyOrnaments();
+    }
+
+    /* Kept for API compatibility: re-synchronise check marks. */
+    refreshMenu() {
+        this._applyOrnaments();
+    }
+
+    destroy() {
+        if (this._button) {
+            this._button.destroy();
+            this._button = null;
+        }
+        this._box = null;
+        this._icon = null;
+        this._menu = null;
+        this._modeItems.clear();
+        this._profileItems.clear();
+    }
+}

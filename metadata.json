@@ -1,0 +1,12 @@
+{
+  "uuid": "power-gpu@local",
+  "name": "Power Profile & GPU Mode",
+  "description": "Power profile indicator (colors + scroll) and Cardwire GPU mode with a colored icon in the top bar.",
+  "shell-version": [
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.power-gpu",
+  "version": 2,
+  "gettext-domain": "power-gpu",
+  "url": "https://github.com/Shikakiben/gnome-shell-extension-power-gpu"
+}

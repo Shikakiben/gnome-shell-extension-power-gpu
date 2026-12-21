@@ -1,0 +1,4 @@
+# compiled artefacts (generated from schemas/ and po/)
+schemas/gschemas.compiled
+locale/
+*.shell-extension.zip

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Main sparkle, offset to the lower-left to make room for the accent -->
+  <path d="M6.5 2l1.2 3.6L11.3 6.8 7.7 8 6.5 11.6 5.3 8 1.7 6.8l3.6-1.2z"/>
+  <!-- Small accent sparkle in the upper-right -->
+  <path d="M12 9.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"/>
+</svg>

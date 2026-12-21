@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.power-gpu" path="/org/gnome/shell/extensions/power-gpu/">
+    <key name="tray-enabled" type="b">
+      <default>true</default>
+      <summary>Show GPU indicator in the top bar (menu button)</summary>
+      <description>Show the GPU indicator as a button in the top bar with a native menu for GPU mode, power profiles and settings.</description>
+    </key>
+    <key name="qs-gpu-toggle-enabled" type="b">
+      <default>true</default>
+      <summary>Show GPU Mode tile in Quick Settings</summary>
+      <description>Show the GPU Mode tile in the GNOME Quick Settings menu (system dropdown).</description>
+    </key>
+    <key name="qs-power-toggle-enabled" type="b">
+      <default>true</default>
+      <summary>Show Power Mode tile in Quick Settings</summary>
+      <description>Show the native Power Mode tile in the GNOME Quick Settings menu (system dropdown).</description>
+    </key>
+    <key name="panel-icon-enabled" type="b">
+      <default>true</default>
+      <summary>Show GPU icon in the panel</summary>
+      <description>Show the GPU mode icon directly in the top bar (in addition to the tray icon and the Quick Settings toggle).</description>
+    </key>
+    <key name="icon-size" type="i">
+      <range min="14" max="30"/>
+      <default>20</default>
+      <summary>GPU indicator icon size</summary>
+      <description>Size in pixels of the GPU mode indicator icon in the top bar (16 = theme default).</description>
+    </key>
+    <key name="power-icon-size" type="i">
+      <range min="0" max="30"/>
+      <default>0</default>
+      <summary>Power profile indicator icon size</summary>
+      <description>Size in pixels of the power profile indicator icon in the top bar (0 = theme default, not touched).</description>
+    </key>
+    <key name="power-icon-enabled" type="b">
+      <default>true</default>
+      <summary>Show power profile icon in the panel</summary>
+      <description>Show the power profile icon in the top bar. When disabled, the icon is hidden (the Quick Settings Power Mode tile and the GPU menu profiles remain available).</description>
+    </key>
+    <key name="power-colors-enabled" type="b">
+      <default>true</default>
+      <summary>Color the power profile icon by profile</summary>
+      <description>Color the power profile icon in the top bar (green for power saver, red for performance, theme color for balanced). When disabled, the theme style is used.</description>
+    </key>
+    <key name="power-icon-position" type="s">
+      <choices>
+        <choice value="native"/>
+        <choice value="right"/>
+      </choices>
+      <default>'right'</default>
+      <summary>Power profile icon position in the top bar</summary>
+      <description>Position of the native power profile indicator: "native" = GNOME default (just before the system/battery area), "right" = moved to the far right after the system/battery area.</description>
+    </key>
+    <key name="power-native-behavior" type="b">
+      <default>false</default>
+      <summary>Native GNOME behavior for the power profile icon</summary>
+      <description>Let GNOME manage the power profile indicator visibility (hidden in Balanced mode), color and size. When disabled, the extension keeps the icon always visible, colors it and applies its own size.</description>
+    </key>
+    <key name="icon-style" type="s">
+      <choices>
+        <choice value="rog"/>
+        <choice value="rogcc"/>
+        <choice value="chip"/>
+        <choice value="bunny"/>
+        <choice value="baby-totoro"/>
+        <choice value="gpu-cartoon"/>
+        <choice value="gpu-cartoon-sleep"/>
+        <choice value="gpu-anime"/>
+        <choice value="gpu-robot"/>
+        <choice value="gpu-badge"/>
+        <choice value="gpu-star"/>
+        <choice value="gpu-text"/>
+      </choices>
+      <default>'rog'</default>
+      <summary>Indicator icon style</summary>
+      <description>Icon used for the GPU mode indicator in the top bar.</description>
+    </key>
+    <key name="color-integrated" type="s">
+      <default>'#8ff0a4'</default>
+      <summary>Integrated mode color</summary>
+    </key>
+    <key name="color-smart-idle" type="s">
+      <default>'#26a269'</default>
+      <summary>Smart mode color when the discrete GPU is idle (integrated GPU in use)</summary>
+    </key>
+    <key name="color-smart-active" type="s">
+      <default>'#e01b24'</default>
+      <summary>Smart mode color when the discrete GPU is active (NVIDIA in use)</summary>
+    </key>
+    <key name="color-hybrid-idle" type="s">
+      <default>'#3584e4'</default>
+      <summary>Hybrid mode color when the discrete GPU is idle (integrated GPU in use)</summary>
+    </key>
+    <key name="color-hybrid-active" type="s">
+      <default>'#e01b24'</default>
+      <summary>Hybrid mode color when the discrete GPU is active (NVIDIA in use)</summary>
+    </key>
+    <key name="color-manual" type="s">
+      <default>'#c061cb'</default>
+      <summary>Manual mode color</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,12 +1,11 @@
 {
-  "uuid": "power-gpu@local",
+  "uuid": "power-gpu@shikakiben.github.io",
   "name": "Power Profile & GPU Mode",
-  "description": "Power profile indicator (colors + scroll) and Cardwire GPU mode with a colored icon in the top bar.",
+  "description": "Power profile indicator and Cardwire GPU mode in the top bar: colored icon following GPU mode and dGPU activity, native dropdown menu (GPU modes, power profiles, settings), Quick Settings tiles, Adwaita preferences (GPU, Smart Policies, Power Profile, Daemon), 12 icon styles. Requires Cardwire (cardwired daemon) for the GPU features.",
   "shell-version": [
     "51"
   ],
   "settings-schema": "org.gnome.shell.extensions.power-gpu",
-  "version": 2,
   "gettext-domain": "power-gpu",
   "url": "https://github.com/Shikakiben/gnome-shell-extension-power-gpu"
 }

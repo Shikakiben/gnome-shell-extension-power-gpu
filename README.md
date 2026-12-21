@@ -22,12 +22,12 @@ gnome-extensions pack --force \
   --extra-source=icons --extra-source=tray.js \
   --podir=po --gettext-domain=power-gpu \
   -o /tmp .
-gnome-extensions install --force /tmp/power-gpu@local.shell-extension.zip
-gnome-extensions enable power-gpu@local
+gnome-extensions install --force /tmp/power-gpu@shikakiben.github.io.shell-extension.zip
+gnome-extensions enable power-gpu@shikakiben.github.io
 ```
 
 Ou copier les fichiers dans
-`~/.local/share/gnome-shell/extensions/power-gpu@local/`, puis :
+`~/.local/share/gnome-shell/extensions/power-gpu@shikakiben.github.io/`, puis :
 
 ```bash
 glib-compile-schemas schemas/

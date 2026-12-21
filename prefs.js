@@ -1,14 +1,30 @@
-/* prefs.js — Cardwire GPU Toggle preferences
+/* prefs.js — Power Profile & GPU Mode preferences
  *
- * Exposes cardwired's Config interface as a native GNOME preferences
- * window. Talks directly to the daemon over D-Bus — no privileged write
- * to /etc/cardwire/cardwire.toml needed.
+ * Copyright (C) 2026 Shikakiben and contributors
+ * Based on cardwire-toggle by chrispouliot (GPL-2.0).
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Native GNOME preferences window (libadwaita) talking directly to the
+ * cardwired daemon over D-Bus (no privileged write to
+ * /etc/cardwire/cardwire.toml needed).
  *
  * cardwired Config interface (org.opengamingcollective.cardwire.Config):
- *   AutoApplyGpuState        (bool, property, read/write)
- *   BatteryAutoSwitch        (bool, property, read/write)
- *   BatteryAutoSwitchMode    (u32, property,  read/write)
- *   ExperimentalNvidiaBlock  (bool, property, read/write)
+ *   AutoApplyGpuState         (bool, property, read/write)
+ *   BatteryAutoSwitch         (bool, property, read/write)
+ *   BatteryAutoSwitchMode     (u32, property,  read/write)
+ *   ExperimentalNvidiaBlock   (bool, property, read/write)
  *   ExternalDisplayAutoSwitch (bool, property, read/write)
  *
  * Mode enum used for BatteryAutoSwitchMode (matches the main Mode property):

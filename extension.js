@@ -1,5 +1,24 @@
 /* Combined GNOME Shell extension — Power Profile + Cardwire GPU Mode
  *
+ * Copyright (C) 2026 Shikakiben and contributors
+ *
+ * Based on:
+ *  - power-profile@fthx by @fthx (with @fmuellner), GPL-3.0
+ *  - cardwire-toggle@chrispouliot.github.io by chrispouliot, GPL-2.0
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
  * 1. Power profile indicator (based on fthx/power-profile, patched for
  *    GNOME 51: reuse native indicator, always visible, far right, scroll,
  *    colors: power-saver green, performance red, balanced default).
@@ -22,8 +41,9 @@
  *    The dGPU is identified via GetDevice (discrete/nvidia fields).
  *
  * Settings (GSettings schema org.gnome.shell.extensions.power-gpu):
- *   icon-style (rog|chip), color-integrated, color-smart-idle,
- *   color-smart-active, color-hybrid-idle, color-hybrid-active, color-manual.
+ *   icon-style, color-integrated, color-smart-idle, color-smart-active,
+ *   color-hybrid-idle, color-hybrid-active, color-manual, power-icon-*,
+ *   power-colors-enabled, power-native-behavior, qs-*-enabled, tray-enabled.
  */
 
 import Clutter from 'gi://Clutter';

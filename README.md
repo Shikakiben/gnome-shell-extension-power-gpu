@@ -16,6 +16,8 @@ français selon la langue du système.
 
 ## Installation
 
+### Option 1 — zip de la release
+
 Télécharger le zip depuis la dernière
 [release](https://github.com/Shikakiben/gnome-shell-extension-power-gpu/releases),
 puis :
@@ -26,21 +28,19 @@ gnome-extensions install --force power-gpu@shikakiben.github.io.shell-extension.
 gnome-extensions enable power-gpu@shikakiben.github.io
 ```
 
-Pour un fichier téléchargé via un navigateur, préfixer par
-`~/Téléchargements/` (ou `~/Downloads/`).
-
-## Release (build automatique)
-
-Un workflow GitHub Actions (`.github/workflows/release.yml`) construit le zip
-et l'attache à la release à chaque tag `v*` (ex. `v2.0.0`) :
+### Option 2 — git clone
 
 ```bash
-git tag v2.0.0 && git push origin v2.0.0
+git clone https://github.com/Shikakiben/gnome-shell-extension-power-gpu.git /tmp/power-gpu
+cd /tmp/power-gpu
+gnome-extensions pack --force \
+  --schema=schemas/org.gnome.shell.extensions.power-gpu.gschema.xml \
+  --extra-source=icons --extra-source=tray.js \
+  --podir=po --gettext-domain=power-gpu -o /tmp .
+gnome-extensions install --force /tmp/power-gpu@shikakiben.github.io.shell-extension.zip
+# se reconnecter, puis :
+gnome-extensions enable power-gpu@shikakiben.github.io
 ```
-
-Le workflow peut aussi être lancé manuellement (onglet Actions →
-« Build extension package » → Run workflow) ; le zip est alors disponible
-en artifact.
 
 ## Fonctionnalités
 

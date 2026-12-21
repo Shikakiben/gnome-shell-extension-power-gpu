@@ -1,11 +1,90 @@
 # Power Profile & GPU Mode — GNOME Shell extension
 
+**English** | [Français](#francais)
+
+<a id="english"></a>
+## English
+
+GNOME Shell 51 (Wayland) extension: power profile indicator and Cardwire
+GPU mode in the top bar, native dropdown menu, Quick Settings tiles and
+Adwaita preferences. English interface, translated into French according to
+the system language.
+
+### Requirements
+
+- **[Cardwire](https://github.com/OpenGamingCollective/cardwire)** installed
+  with the `cardwired.service` daemon running (the extension talks to it
+  over D-Bus). Wayland and eBPF LSM required by Cardwire.
+- **Power profiles**: `org.freedesktop.UPower.PowerProfiles` service
+  (tuned-ppd or power-profiles-daemon).
+- **GNOME Shell 51**.
+
+### Installation
+
+#### Option 1 — release zip
+
+Download the zip from the latest
+[release](https://github.com/Shikakiben/gnome-shell-extension-power-gpu/releases),
+then:
+
+```bash
+gnome-extensions install --force power-gpu@shikakiben.github.io.shell-extension.zip
+# log out and back in, then:
+gnome-extensions enable power-gpu@shikakiben.github.io
+```
+
+#### Option 2 — git clone
+
+```bash
+git clone https://github.com/Shikakiben/gnome-shell-extension-power-gpu.git /tmp/power-gpu
+cd /tmp/power-gpu
+gnome-extensions pack --force \
+  --schema=schemas/org.gnome.shell.extensions.power-gpu.gschema.xml \
+  --extra-source=icons --extra-source=tray.js \
+  --podir=po --gettext-domain=power-gpu -o /tmp .
+gnome-extensions install --force /tmp/power-gpu@shikakiben.github.io.shell-extension.zip
+# log out and back in, then:
+gnome-extensions enable power-gpu@shikakiben.github.io
+```
+
+### Features
+
+- Top bar: GPU icon colored according to mode and dGPU activity, power
+  profile icon (colors, scroll, position, native GNOME behavior).
+- GPU dropdown menu: modes, power profiles, settings.
+- Quick Settings: GPU Mode tile and native Power Mode tile.
+- Preferences: GPU, Smart Policies (GPU), Power Profile, Daemon.
+- 12 GPU icon styles to choose from.
+
+### Credits
+
+Inspired by existing GNOME Shell extensions:
+
+- [fthx/power-profile](https://github.com/fthx/power-profile) (power profile
+  indicator);
+- [chrispouliot/cardwire-toggle](https://github.com/chrispouliot/cardwire-toggle)
+  (Cardwire toggle and preferences).
+
+Thanks to their authors. Icons created for this project and third-party
+icons.
+
+### License
+
+GPL-3.0 — see [LICENSE](LICENSE).
+
+---
+
+<a id="francais"></a>
+## Français
+
+[English](#english)
+
 Extension GNOME Shell 51 (Wayland) : indicateur de profil d'alimentation
 et mode GPU Cardwire dans la barre du haut, menu natif, tuiles Quick
 Settings et préférences (Adwaita). Interface anglaise, traduite en
 français selon la langue du système.
 
-## Besoins
+### Besoins
 
 - **[Cardwire](https://github.com/OpenGamingCollective/cardwire)** installé,
   avec le démon `cardwired.service` actif (l'extension communique avec lui
@@ -14,9 +93,9 @@ français selon la langue du système.
   (tuned-ppd ou power-profiles-daemon).
 - **GNOME Shell 51**.
 
-## Installation
+### Installation
 
-### Option 1 — zip de la release
+#### Option 1 — zip de la release
 
 Télécharger le zip depuis la dernière
 [release](https://github.com/Shikakiben/gnome-shell-extension-power-gpu/releases),
@@ -28,7 +107,7 @@ gnome-extensions install --force power-gpu@shikakiben.github.io.shell-extension.
 gnome-extensions enable power-gpu@shikakiben.github.io
 ```
 
-### Option 2 — git clone
+#### Option 2 — git clone
 
 ```bash
 git clone https://github.com/Shikakiben/gnome-shell-extension-power-gpu.git /tmp/power-gpu
@@ -42,7 +121,7 @@ gnome-extensions install --force /tmp/power-gpu@shikakiben.github.io.shell-exten
 gnome-extensions enable power-gpu@shikakiben.github.io
 ```
 
-## Fonctionnalités
+### Fonctionnalités
 
 - Barre du haut : icône GPU colorée selon le mode et l'activité du dGPU,
   icône profil d'alimentation (couleurs, molette, position, comportement
@@ -52,7 +131,7 @@ gnome-extensions enable power-gpu@shikakiben.github.io
 - Préférences : GPU, Smart Policies (GPU), Profil d'alimentation, Daemon.
 - 12 styles d'icônes GPU au choix.
 
-## Crédits
+### Crédits
 
 Inspiré de travaux existants sur les extensions GNOME Shell :
 
@@ -64,6 +143,6 @@ Inspiré de travaux existants sur les extensions GNOME Shell :
 Merci à leurs auteurs. Icônes créées pour ce projet et icônes d'origine
 tierce.
 
-## Licence
+### Licence
 
 GPL-3.0 — voir [LICENSE](LICENSE).

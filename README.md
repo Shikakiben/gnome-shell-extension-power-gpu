@@ -16,26 +16,31 @@ français selon la langue du système.
 
 ## Installation
 
+Télécharger le zip depuis la dernière
+[release](https://github.com/Shikakiben/gnome-shell-extension-power-gpu/releases),
+puis :
+
 ```bash
-gnome-extensions pack --force \
-  --schema=schemas/org.gnome.shell.extensions.power-gpu.gschema.xml \
-  --extra-source=icons --extra-source=tray.js \
-  --podir=po --gettext-domain=power-gpu \
-  -o /tmp .
-gnome-extensions install --force /tmp/power-gpu@shikakiben.github.io.shell-extension.zip
+gnome-extensions install --force power-gpu@shikakiben.github.io.shell-extension.zip
+# se reconnecter, puis :
 gnome-extensions enable power-gpu@shikakiben.github.io
 ```
 
-Ou copier les fichiers dans
-`~/.local/share/gnome-shell/extensions/power-gpu@shikakiben.github.io/`, puis :
+Pour un fichier téléchargé via un navigateur, préfixer par
+`~/Téléchargements/` (ou `~/Downloads/`).
+
+## Release (build automatique)
+
+Un workflow GitHub Actions (`.github/workflows/release.yml`) construit le zip
+et l'attache à la release à chaque tag `v*` (ex. `v2.0.0`) :
 
 ```bash
-glib-compile-schemas schemas/
-mkdir -p locale/fr/LC_MESSAGES
-msgfmt -o locale/fr/LC_MESSAGES/power-gpu.mo po/fr.po
+git tag v2.0.0 && git push origin v2.0.0
 ```
 
-Se reconnecter à la session GNOME pour charger l'extension.
+Le workflow peut aussi être lancé manuellement (onglet Actions →
+« Build extension package » → Run workflow) ; le zip est alors disponible
+en artifact.
 
 ## Fonctionnalités
 
@@ -46,7 +51,6 @@ Se reconnecter à la session GNOME pour charger l'extension.
 - Quick Settings : tuile GPU Mode et tuile Power Mode native.
 - Préférences : GPU, Smart Policies (GPU), Profil d'alimentation, Daemon.
 - 12 styles d'icônes GPU au choix.
-
 
 ## Crédits
 

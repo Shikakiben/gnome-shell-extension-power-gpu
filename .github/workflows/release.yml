@@ -1,0 +1,55 @@
+name: Build extension package
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext zip
+
+      - name: Build extension package
+        id: pack
+        run: |
+          set -e
+          UUID=$(python3 -c "import json;print(json.load(open('metadata.json'))['uuid'])")
+          DOMAIN=$(python3 -c "import json;print(json.load(open('metadata.json'))['gettext-domain'])")
+          ZIP="$UUID.shell-extension.zip"
+          echo "uuid=$UUID" >> "$GITHUB_OUTPUT"
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          cp extension.js prefs.js tray.js metadata.json stylesheet.css /tmp/pkg/
+          cp -r icons schemas /tmp/pkg/
+          rm -f /tmp/pkg/schemas/gschemas.compiled
+          for po in po/*.po; do
+            lang=$(basename "$po" .po)
+            mkdir -p "/tmp/pkg/locale/$lang/LC_MESSAGES"
+            msgfmt --check -o "/tmp/pkg/locale/$lang/LC_MESSAGES/$DOMAIN.mo" "$po"
+          done
+          (cd /tmp/pkg && zip -r -q "$GITHUB_WORKSPACE/$ZIP" .)
+          ls -l "$ZIP"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pack.outputs.uuid }}
+          path: ${{ steps.pack.outputs.zip }}
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.pack.outputs.zip }}
+          generate_release_notes: true

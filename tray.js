@@ -190,6 +190,15 @@ export class GpuTray {
             this._applyOrnaments();
     }
 
+    /* Rebuild the menu (called when the list of available profiles
+     * changes). Keeps the current selection (ornaments re-applied). */
+    rebuildMenu() {
+        if (!this._menu)
+            return;
+        this._buildMenu();
+        this._applyOrnaments();
+    }
+
     /* Kept for API compatibility: re-synchronise check marks. */
     refreshMenu() {
         this._applyOrnaments();

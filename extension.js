@@ -766,8 +766,18 @@ export default class PowerGpuExtension extends Extension {
         // Keep the tray menu's power profile in sync with GNOME/tuned
         this._toggle.connectObject('notify::icon-name', () => this._refreshPowerProfile(), this);
         this._toggle.connectObject('notify::checked', () => this._refreshPowerProfile(), this);
+        // Rebuild tray profiles when the list of available profiles changes
+        if (this._toggle._proxy?.connectObject) {
+            this._toggle._proxy.connectObject('g-properties-changed', (p, properties) => {
+                if (properties.lookup_value('Profiles', null)) {
+                    this._rebuildTrayProfiles();
+                    this._refreshPowerProfile();
+                }
+            }, this);
+        }
         this._applyPowerIconVisibility();
         this._refreshPowerProfile();
+        this._rebuildTrayProfiles();
         this._applyQuickSettingsVisibility();
         this._arrangeIndicators();
         return true;
@@ -851,15 +861,30 @@ export default class PowerGpuExtension extends Extension {
                     label: m.label,
                     iconFile: iconFilePath(this.path, m.icon),
                 })),
-            getProfiles: () => [
-                { id: 'power-saver', label: _('Power Saver'), iconName: PROFILE_TRAY_ICONS['power-saver'] },
-                { id: 'balanced', label: _('Balanced'), iconName: PROFILE_TRAY_ICONS.balanced },
-                { id: 'performance', label: _('Performance'), iconName: PROFILE_TRAY_ICONS.performance },
-            ],
+            getProfiles: () => this._getProfileEntries(),
         });
         this._tray.enable();
         this._refreshPowerProfile();
         this._updateTray();
+    }
+
+    /* Power profile entries of the tray menu, in the same order as the
+     * native GNOME Power Mode tile menu: GNOME lists Profiles reversed
+     * (performance, balanced, power-saver). Falls back to the usual three
+     * profiles when the PowerProfiles proxy is not ready yet. */
+    _getProfileEntries() {
+        const labels = {
+            'power-saver': _('Power Saver'),
+            balanced: _('Balanced'),
+            performance: _('Performance'),
+        };
+        const proxy = this._toggle?._proxy;
+        let ids = proxy?.Profiles?.map(p => p.Profile?.unpack?.() ?? p.Profile).reverse();
+        if (!Array.isArray(ids) || ids.length === 0)
+            ids = ['performance', 'balanced', 'power-saver'];
+        return ids
+            .filter(id => PROFILE_TRAY_ICONS[id] && labels[id])
+            .map(id => ({ id, label: labels[id], iconName: PROFILE_TRAY_ICONS[id] }));
     }
 
     _refreshPowerProfile() {
@@ -868,6 +893,10 @@ export default class PowerGpuExtension extends Extension {
             return;
         this._lastProfile = profile;
         this._tray?.update({ profile });
+    }
+
+    _rebuildTrayProfiles() {
+        this._tray?.rebuildMenu();
     }
 
     /* Show/hide the Quick Settings tiles (the dropdown "system menu"):
@@ -1057,6 +1086,7 @@ export default class PowerGpuExtension extends Extension {
                 this._powerSettingsItem = null;
             }
             this._toggle.disconnectObject(this);
+            this._toggle._proxy?.disconnectObject?.(this);
             this._indicator.disconnectObject(this);
             this._indicator.reactive = false;
             this._indicator.style = '';

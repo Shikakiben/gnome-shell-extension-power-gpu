@@ -1,6 +1,6 @@
 # Power Profile & GPU Mode — GNOME Shell extension
 
-Extension GNOME Shell (GNOME 45 → 51, testée sur **GNOME 51 / Fedora 45**) qui
+Extension GNOME Shell **51** (testée sur GNOME 51.2 / Fedora 45, Wayland) qui
 réunit dans une seule interface :
 
 - l'**indicateur de profil d'alimentation** (Power Saver / Balanced /
@@ -90,7 +90,9 @@ Le mode GPU (la majeure partie de l'extension) **ne fonctionne pas sans
 
 ### 3. Système
 
-- **GNOME Shell 51** (testé ; `metadata.json` déclare `"shell-version": ["51"]`).
+- **GNOME Shell 51** (`metadata.json` déclare `"shell-version": ["51"]` ;
+  l'extension utilise des API GNOME 51 : `setHeader(Gio.Icon, …)`,
+  `Adw.PreferencesWindow.set_visible_page()`, etc.).
 - **Wayland** (requis par Cardwire).
 - `glib-compile-schemas`, `msgfmt` (gettext) uniquement pour reconstruire /
   repaqueter.
@@ -128,6 +130,7 @@ puis compiler le schéma et recharger la session :
 ```bash
 cd ~/.local/share/gnome-shell/extensions/power-gpu@local
 glib-compile-schemas schemas/
+mkdir -p locale/fr/LC_MESSAGES
 msgfmt -o locale/fr/LC_MESSAGES/power-gpu.mo po/fr.po   # optionnel (déjà compilé dans le zip)
 ```
 

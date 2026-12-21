@@ -7,14 +7,12 @@ français selon la langue du système.
 
 ## Besoins
 
-- **Cardwire** installé, avec le démon `cardwired.service` actif
-  (l'extension communique avec lui par D-Bus). Wayland et eBPF LSM requis
-  par Cardwire.
+- **[Cardwire](https://github.com/OpenGamingCollective/cardwire)** installé,
+  avec le démon `cardwired.service` actif (l'extension communique avec lui
+  par D-Bus). Wayland et eBPF LSM requis par Cardwire.
 - **Profils d'alimentation** : service `org.freedesktop.UPower.PowerProfiles`
   (tuned-ppd ou power-profiles-daemon).
 - **GNOME Shell 51**.
-
-`asusctl`, `asusd` et `rog-control-center` ne sont pas nécessaires.
 
 ## Installation
 
@@ -49,18 +47,18 @@ Se reconnecter à la session GNOME pour charger l'extension.
 - Préférences : GPU, Smart Policies (GPU), Profil d'alimentation, Daemon.
 - 12 styles d'icônes GPU au choix.
 
-## Dépannage
-
-```bash
-journalctl -b _COMM=gnome-shell | grep -iE 'power-gpu|JS ERROR'
-systemctl status cardwired.service
-```
 
 ## Crédits
 
-Inspiré de travaux existants sur les extensions GNOME Shell
-(profil d'alimentation et tuile Cardwire) — merci à leurs auteurs.
-Icônes créées pour ce projet et icônes d'origine tierce.
+Inspiré de travaux existants sur les extensions GNOME Shell :
+
+- [fthx/power-profile](https://github.com/fthx/power-profile) (indicateur de
+  profil d'alimentation) ;
+- [chrispouliot/cardwire-toggle](https://github.com/chrispouliot/cardwire-toggle)
+  (tuile et préférences Cardwire).
+
+Merci à leurs auteurs. Icônes créées pour ce projet et icônes d'origine
+tierce.
 
 ## Licence
 

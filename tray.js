@@ -24,11 +24,16 @@
  * - the panel icon is our own St.Icon, so its size follows our "icon-size"
  *   GSettings key and never touches org.gnome.shell.extensions.appindicator
  *   icon-size (other tray icons are left untouched);
- * - no StatusNotifierItem/DBusMenu is exported, no third-party extension is
- *   modified.
+ * - the button is placed in the same box and right after the first
+ *   AppIndicator icon (like the vscodium-tray extension), keeps compact
+ *   padding when AppIndicator's compact-mode-enabled is on, and follows its
+ *   tray-pos (left/center/right) setting, so it sits inside the AppIndicator
+ *   group without exporting StatusNotifierItem/DBusMenu or modifying any
+ *   third-party extension.
  */
 
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -63,6 +68,11 @@ export class GpuTray {
         this._menu = null;
         this._modeItems = new Map();
         this._profileItems = new Map();
+        this._appIndicatorSettings = null;
+        this._appIndicatorSettingsIds = [];
+        this._placing = false;
+        this._trayBox = null;
+        this._trayBoxChildId = 0;
     }
 
     enable() {
@@ -82,6 +92,123 @@ export class GpuTray {
         this._applyOrnaments();
 
         Main.panel.addToStatusArea(ROLE, this._button, 1, 'center');
+
+        /* Même boîte que les icônes AppIndicator (tray-pos = 'center'). */
+        this._appIndicatorSettings = this._getAppIndicatorSettings();
+        this._appIndicatorSettingsIds = [];
+        this._placing = false;
+        this._trayBox = null;
+        this._trayBoxChildId = 0;
+        if (this._appIndicatorSettings) {
+            this._appIndicatorSettingsIds = [
+                this._appIndicatorSettings.connect('changed::compact-mode-enabled',
+                    () => this._applyPanelStyle()),
+                this._appIndicatorSettings.connect('changed::tray-pos',
+                    () => this._placeInTrayBox()),
+            ];
+        }
+        this._applyPanelStyle();
+        this._placeInTrayBox();
+    }
+
+    _getAppIndicatorSettings() {
+        try {
+            const source = Gio.SettingsSchemaSource.get_default();
+            if (!source || !source.lookup('org.gnome.shell.extensions.appindicator', true))
+                return null;
+            return new Gio.Settings({ schema_id: 'org.gnome.shell.extensions.appindicator' });
+        } catch (_e) {
+            return null;
+        }
+    }
+
+    /* Reprend le style compact de l'extension AppIndicator
+     * (IndicatorBaseStatusIcon.DEFAULT_STYLE = '-natural-hpadding: 10px'). */
+    _applyPanelStyle() {
+        if (!this._button)
+            return;
+        const compact = this._appIndicatorSettings?.get_boolean('compact-mode-enabled') ?? false;
+        this._button.style = compact ? '-natural-hpadding: 10px;' : '';
+    }
+
+    _isAppIndicatorContainer(container) {
+        for (const [role, indicator] of Object.entries(Main.panel.statusArea)) {
+            if (role.startsWith('appindicator-') && indicator?.container === container)
+                return true;
+        }
+        return false;
+    }
+
+    _appIndicatorBox() {
+        const pos = this._appIndicatorSettings?.get_string('tray-pos') ?? 'center';
+        if (pos === 'left')
+            return Main.panel._leftBox;
+        if (pos === 'right')
+            return Main.panel._rightBox;
+        return Main.panel._centerBox;
+    }
+
+    /* Place le bouton dans la même boîte que les icônes AppIndicator et juste
+     * après la première d'entre elles (sinon après dateMenu / en tête), pour
+     * qu'il fasse partie du même groupe et le reste quand des icônes
+     * AppIndicator apparaissent ou quand tray-pos change. */
+    _placeInTrayBox() {
+        if (!this._button || !this._button.container || this._placing)
+            return;
+        const box = this._appIndicatorBox();
+        if (!box)
+            return;
+
+        if (this._trayBox !== box) {
+            if (this._trayBox && this._trayBoxChildId) {
+                try {
+                    this._trayBox.disconnect(this._trayBoxChildId);
+                } catch (_e) {
+                    // ignore
+                }
+            }
+            this._trayBox = box;
+            this._trayBoxChildId = box.connect('child-added', (_box, child) => {
+                if (child === this._button?.container || this._placing)
+                    return;
+                /* Ne réagir qu'aux icônes AppIndicator : les autres extensions
+                 * (ex. vscodium-tray) se replacent elles-mêmes après la
+                 * première ; réagir à leurs boutons provoquerait une boucle
+                 * de repositionnement entre extensions. */
+                if (!this._isAppIndicatorContainer(child))
+                    return;
+                GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                    this._placeInTrayBox();
+                    return GLib.SOURCE_REMOVE;
+                });
+            });
+        }
+
+        const container = this._button.container;
+        this._placing = true;
+        try {
+            const parent = container.get_parent();
+            if (parent)
+                parent.remove_child(container);
+
+            const children = box.get_children();
+            let firstAppIndicatorIdx = -1;
+            for (const [role, indicator] of Object.entries(Main.panel.statusArea)) {
+                if (!role.startsWith('appindicator-'))
+                    continue;
+                const c = indicator?.container;
+                if (!c || c.get_parent() !== box)
+                    continue;
+                const idx = children.indexOf(c);
+                if (idx >= 0 && (firstAppIndicatorIdx < 0 || idx < firstAppIndicatorIdx))
+                    firstAppIndicatorIdx = idx;
+            }
+            let index = firstAppIndicatorIdx >= 0 ? firstAppIndicatorIdx + 1 : 1;
+            index = Math.min(index, box.get_n_children());
+            box.insert_child_at_index(container, index);
+        } finally {
+            this._placing = false;
+        }
     }
 
     _buildMenu() {
@@ -137,7 +264,11 @@ export class GpuTray {
             this._icon.gicon = gicon;
         }
         this._icon.icon_size = this._iconSize > 0 ? this._iconSize : -1;
-        this._icon.style = this._color ? `color: ${this._color};` : '';
+        /* padding/margin 0 : même espacement compact que les icônes AppIndicator. */
+        const style = ['padding: 0;', 'margin: 0;'];
+        if (this._color)
+            style.push(`color: ${this._color};`);
+        this._icon.style = style.join(' ');
     }
 
     _applyOrnaments() {
@@ -205,6 +336,28 @@ export class GpuTray {
     }
 
     destroy() {
+        if (this._trayBox && this._trayBoxChildId) {
+            try {
+                this._trayBox.disconnect(this._trayBoxChildId);
+            } catch (_e) {
+                // ignore
+            }
+        }
+        this._trayBox = null;
+        this._trayBoxChildId = 0;
+
+        if (this._appIndicatorSettingsIds) {
+            for (const id of this._appIndicatorSettingsIds) {
+                try {
+                    this._appIndicatorSettings?.disconnect(id);
+                } catch (_e) {
+                    // ignore
+                }
+            }
+            this._appIndicatorSettingsIds = [];
+        }
+        this._appIndicatorSettings = null;
+
         if (this._button) {
             this._button.destroy();
             this._button = null;

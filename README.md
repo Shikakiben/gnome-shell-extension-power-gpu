@@ -2,6 +2,25 @@
 
 **English** | [Français](#francais)
 
+<details name="screenshots" open>
+  <summary><b>1/3 · Preferences</b></summary>
+
+  <img src="screenshots/preferences.png" alt="Preferences" width="690">
+
+</details>
+<details name="screenshots">
+  <summary><b>2/3 · GPU menu</b></summary>
+
+  <img src="screenshots/gpu-menu.png" alt="GPU menu" width="967">
+
+</details>
+<details name="screenshots">
+  <summary><b>3/3 · Quick Settings</b></summary>
+
+  <img src="screenshots/quick-settings.png" alt="Quick Settings" width="511">
+
+</details>
+
 <a id="english"></a>
 ## English
 
@@ -9,23 +28,6 @@ GNOME Shell 51 (Wayland) extension: power profile indicator and Cardwire
 GPU mode in the top bar, native dropdown menu, Quick Settings tiles and
 Adwaita preferences. English interface, translated into French according to
 the system language.
-
-### Screenshots
-
-[![Slideshow: preferences, GPU menu, Quick Settings](screenshots/slideshow.gif)](screenshots/slideshow.gif)
-
-<table>
-  <tr>
-    <th>Preferences</th>
-    <th>GPU menu</th>
-    <th>Quick Settings</th>
-  </tr>
-  <tr>
-    <td><a href="screenshots/preferences.png"><img src="screenshots/preferences.png" alt="Preferences" width="320" height="290"></a></td>
-    <td><a href="screenshots/gpu-menu.png"><img src="screenshots/gpu-menu.png" alt="GPU menu" width="448" height="198"></a></td>
-    <td><a href="screenshots/quick-settings.png"><img src="screenshots/quick-settings.png" alt="Quick Settings" width="237" height="384"></a></td>
-  </tr>
-</table>
 
 ### Requirements
 
@@ -100,23 +102,6 @@ Extension GNOME Shell 51 (Wayland) : indicateur de profil d'alimentation
 et mode GPU Cardwire dans la barre du haut, menu natif, tuiles Quick
 Settings et préférences (Adwaita). Interface anglaise, traduite en
 français selon la langue du système.
-
-### Captures d'écran
-
-[![Diaporama : préférences, menu GPU, Quick Settings](screenshots/slideshow.gif)](screenshots/slideshow.gif)
-
-<table>
-  <tr>
-    <th>Préférences</th>
-    <th>Menu GPU</th>
-    <th>Quick Settings</th>
-  </tr>
-  <tr>
-    <td><a href="screenshots/preferences.png"><img src="screenshots/preferences.png" alt="Préférences" width="320" height="290"></a></td>
-    <td><a href="screenshots/gpu-menu.png"><img src="screenshots/gpu-menu.png" alt="Menu GPU" width="448" height="198"></a></td>
-    <td><a href="screenshots/quick-settings.png"><img src="screenshots/quick-settings.png" alt="Quick Settings" width="237" height="384"></a></td>
-  </tr>
-</table>
 
 ### Besoins
 
